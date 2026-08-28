@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mathematics - STD 5 | Part Number</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<style>
+body{font-family:'Nunito',sans-serif;background:#f0fdf4;color:#0f172a}
+.app-container{max-width:800px;margin:0 auto;min-height:100vh;background:#fff}
+.screen{display:none;padding:20px}.screen.active{display:block}
+.btn-main{padding:12px 20px;border-radius:12px;font-weight:800;display:flex;align-items:center;gap:12px;width:100%;color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.2);text-align:left}
+.btn-action{background:#10b981;color:#fff;padding:10px 20px;border-radius:8px;font-weight:800;box-shadow:0 4px 0 #059669;cursor:pointer}
+.header{background:#047857;color:#fff;padding:16px;display:flex;justify-content:space-between;align-items:center;border-radius:16px;margin-bottom:20px}
+.header h1{font-size:1.1rem;font-weight:800;margin:0}
+.back-btn{background:rgba(255,255,255,.2);border:none;color:#fff;font-size:1.2rem;padding:4px 12px;border-radius:8px;cursor:pointer}
+.category-card{background:#f8fafc;border:2px solid #e2e8f0;border-radius:16px;padding:16px;margin-bottom:20px}
+.category-title{font-size:1.15rem;font-weight:800;margin-bottom:16px;border-bottom:2px dashed #cbd5e1;padding-bottom:8px}
+.content-card{background:#fff;border:2px solid #a7f3d0;border-radius:12px;padding:16px;margin-bottom:16px}
+.quiz-opt,.match-item{padding:12px;background:#f1f5f9;border:2px solid #cbd5e1;border-radius:8px;cursor:pointer;text-align:center;font-weight:800}
+.match-item.selected{background:#bae6fd;border-color:#0284c7}
+.match-item.matched{background:#bbf7d0;border-color:#16a34a;color:#16a34a}
+.memory-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.memory-card{aspect-ratio:1;background:#f59e0b;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:transparent;cursor:pointer;box-shadow:0 4px 0 #b45309;padding:6px;text-align:center}
+.memory-card.revealed,.memory-card.matched{background:#fff;color:#1f2937;border:2px solid #f59e0b;box-shadow:none}
+.memory-card.matched{background:#d1fae5;border-color:#059669}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1e293b;color:#fff;padding:12px 24px;border-radius:8px;z-index:1000;display:none;font-weight:800;max-width:90%;text-align:center}
+.toast.show{display:block}
+.pie{width:160px;height:160px;border-radius:50%;margin:12px auto;border:4px solid #334155}
+.bar{height:36px;border:2px solid #334155;border-radius:6px;display:flex;overflow:hidden;margin:8px 0}
+.seg{flex:1;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:800;border-right:1px solid #334155}
+.race-track{height:40px;background:#e2e8f0;border-radius:20px;position:relative;margin:20px 0;border:2px solid #cbd5e1}
+.car{font-size:2rem;position:absolute;top:-5px;left:0;transition:left .3s}
+input.game-input{width:100%;padding:10px;border:2px solid #cbd5e1;border-radius:8px;font-size:1.1rem;text-align:center;font-weight:800;margin-bottom:10px}
+@media print{.no-print{display:none!important}}
+</style>
+</head>
+<body>
+<div class="app-container">
+<div id="homeScreen" class="screen active">
+  <div class="text-center mb-6 pt-2">
+    <h1 class="text-3xl font-extrabold text-emerald-800">Mathematics — STD 5</h1>
+    <p class="text-emerald-600 font-extrabold">Unit 5: Part Number</p>
+    <p class="text-sm text-gray-500">Half • Quarter • Third • Equivalent fractions • Mixed numbers</p>
+  </div>
+  <div class="category-card border-blue-200"><h3 class="category-title text-blue-800">📖 1. Learn</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <button class="btn-main bg-blue-500" onclick="showScreen('learn1')"><span class="text-2xl">🥞</span> What is half?</button>
+      <button class="btn-main bg-cyan-500" onclick="showScreen('learn2')"><span class="text-2xl">🍕</span> Quarter & three-quarters</button>
+      <button class="btn-main bg-sky-500" onclick="showScreen('learn3')"><span class="text-2xl">⅓</span> Thirds</button>
+      <button class="btn-main bg-indigo-500" onclick="showScreen('learn4')"><span class="text-2xl">1½</span> Whole and part</button>
+    </div>
+  </div>
+  <div class="category-card border-pink-200"><h3 class="category-title text-pink-800">🎨 2. See & name</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <button class="btn-main bg-pink-500" onclick="initPie();showScreen('pieScreen')"><span class="text-2xl">⭕</span> Read the circle</button>
+      <button class="btn-main bg-rose-500" onclick="initEqual();showScreen('eqpScreen')"><span class="text-2xl">⚖️</span> Equal parts?</button>
+      <button class="btn-main bg-fuchsia-500" onclick="initName();showScreen('nameScreen')"><span class="text-2xl">🗣️</span> Half / quarter / three-quarter</button>
+      <button class="btn-main bg-purple-500" onclick="initBar();showScreen('barScreen')"><span class="text-2xl">📏</span> Ribbon parts</button>
+    </div>
+  </div>
+  <div class="category-card border-amber-200"><h3 class="category-title text-amber-800">🧩 3. Equivalence & mixed</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <button class="btn-main bg-amber-500" onclick="initEquiv();showScreen('equivScreen')"><span class="text-2xl">🟰</span> Equivalent fractions</button>
+      <button class="btn-main bg-orange-500" onclick="initHalf();showScreen('halfScreen')"><span class="text-2xl">📋</span> Table of halves</button>
+      <button class="btn-main bg-yellow-500 text-gray-900" onclick="initMixed();showScreen('mixScreen')"><span class="text-2xl">➕</span> Mixed numbers</button>
+      <button class="btn-main bg-lime-500" onclick="initBuild();showScreen('buildScreen')"><span class="text-2xl">🧱</span> Build a fraction</button>
+    </div>
+  </div>
+  <div class="category-card border-teal-200"><h3 class="category-title text-teal-800">🎮 4. Games</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <button class="btn-main bg-teal-500" onclick="initMem();showScreen('memScreen')"><span class="text-2xl">🃏</span> Memory</button>
+      <button class="btn-main bg-emerald-500" onclick="initRace();showScreen('raceScreen')"><span class="text-2xl">🏎️</span> Fraction race</button>
+      <button class="btn-main bg-green-500" onclick="initQuick();showScreen('quickScreen')"><span class="text-2xl">⚡</span> Speed quiz</button>
+      <button class="btn-main bg-cyan-600" onclick="initColor();showScreen('colorScreen')"><span class="text-2xl">🎨</span> Colour parts</button>
+    </div>
+  </div>
+  <div class="category-card border-emerald-200"><h3 class="category-title text-emerald-800">📝 5. Exam corner</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <button class="btn-main bg-teal-600" onclick="initQuiz();showScreen('quizScreen')"><span class="text-2xl">❓</span> Mega quiz</button>
+      <button class="btn-main bg-emerald-600" onclick="showScreen('matchScreen')"><span class="text-2xl">🔗</span> Cross match</button>
+      <button class="btn-main bg-green-600" onclick="showScreen('modelQPScreen')"><span class="text-2xl">📋</span> Model paper</button>
+      <button class="btn-main bg-lime-600" onclick="showScreen('unitTestScreen')"><span class="text-2xl">📄</span> Unit test</button>
+    </div>
+  </div>
+</div>
+
+<div id="learn1" class="screen"><div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>Half = 1/2</h1></div>
+  <div class="content-card text-sm space-y-3">
+    <p>Mini said she wants only half a dosa — one of two equal parts. In maths we write <b>1/2</b> (“one of two”).</p>
+    <p>Half a circle blue, half red. Half a metre. Half a litre.</p>
+    <p class="bg-amber-50 p-3 rounded-xl"><b>Note:</b> Parts must be equal. Unequal pieces are not halves.</p>
+  </div>
+</div>
+<div id="learn2" class="screen"><div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>Quarter & three-quarters</h1></div>
+  <div class="content-card text-sm space-y-3">
+    <p>Four equal parts: each is <b>1/4</b> (a quarter). Two parts = 2/4 = 1/2. Three parts = <b>3/4</b> (three-quarters).</p>
+    <p>Six equal parts: 3/6 = 1/2. Eight parts: 4/8 = 1/2.</p>
+    <p>Also 2/6 = 1/3 and 4/6 = 2/3.</p>
+  </div>
+</div>
+<div id="learn3" class="screen"><div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>Thirds</h1></div>
+  <div class="content-card text-sm space-y-3">
+    <p>Three equal parts: each is <b>1/3</b>. Two of them = <b>2/3</b>.</p>
+    <p>1 metre ribbon cut into 3 equal pieces → each 1/3 metre. 1 litre shared by 3 → 1/3 litre each.</p>
+  </div>
+</div>
+<div id="learn4" class="screen"><div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>Whole and part</h1></div>
+  <div class="content-card text-sm space-y-3">
+    <p>1/2, 1/3, 1/4, 1/5, 1/6, … are <b>fractions</b> (part numbers).</p>
+    <p>1 litre + 1/2 litre = <b>1 1/2</b> litres (one and a half).</p>
+    <p>2 litres + 1/4 litre = <b>2 1/4</b> (two and a quarter).</p>
+    <p>One whole circle + a quarter = <b>1 1/4</b>. Whole + 1/3 = <b>1 1/3</b>.</p>
+    <p>These are <b>mixed numbers</b>.</p>
+  </div>
+</div>
+
+<div id="pieScreen" class="screen"><div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>Read the circle</h1></div><div class="content-card text-center"><div id="pieVis" class="pie"></div><div class="grid grid-cols-2 gap-3" id="pieOpts"></div></div></div>
+<div id="eqpScreen" class="screen"><div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>Equal parts?</h1></div><div class="content-card text-center"><div id="eqVis" class="h-40 rounded-xl mx-auto mb-4 max-w-xs border-4 border-slate-700"></div><div class="grid grid-cols-2 gap-3"><button class="quiz-opt py-4" onclick="checkEq(true)">Equal parts</button><button class="quiz-opt py-4" onclick="checkEq(false)">Not equal</button></div></div></div>
+<div id="nameScreen" class="screen"><div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>Everyday name</h1></div><div class="content-card text-center"><div class="text-5xl font-extrabold text-emerald-700 my-4" id="nmFrac">1/4</div><div class="grid grid-cols-2 gap-3" id="nmOpts"></div></div></div>
+<div id="barScreen" class="screen"><div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>Ribbon</h1></div><div class="content-card"><p class="font-extrabold text-center" id="barQ">Coloured part of 1 metre?</p><div id="barVis" class="bar"></div><div class="grid grid-cols-2 gap-3 mt-4" id="barOpts"></div></div></div>
+<div id="equivScreen" class="screen"><div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>Equivalent</h1></div><div class="content-card text-center"><p class="font-extrabold mb-3" id="eqQ"></p><div class="grid grid-cols-2 gap-3" id="eqOpts"></div></div></div>
+<div id="halfScreen" class="screen"><div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>Halves table</h1></div><div class="content-card"><p class="font-extrabold mb-3" id="hfQ"></p><input id="hfAns" class="game-input" placeholder="e.g. 3 or 3/6"><div class="flex gap-2"><button class="btn-action flex-1" onclick="checkHalf()">Check</button><button class="bg-gray-200 font-extrabold px-4 rounded-lg" onclick="initHalf()">Next</button></div></div></div>
+<div id="mixScreen" class="screen"><div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>Mixed</h1></div><div class="content-card text-center"><p class="font-extrabold mb-3" id="mxQ"></p><div class="grid grid-cols-2 gap-3" id="mxOpts"></div></div></div>
+<div id="buildScreen" class="screen"><div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>Build</h1></div><div class="content-card text-center"><p class="font-extrabold mb-2" id="bdQ"></p><div class="flex justify-center gap-2 items-center my-4 text-3xl font-extrabold"><input id="bdN" type="number" class="game-input w-20 mb-0"><span>/</span><input id="bdD" type="number" class="game-input w-20 mb-0"></div><div class="flex gap-2"><button class="btn-action flex-1" onclick="checkBuild()">Check</button><button class="bg-gray-200 font-extrabold px-4 rounded-lg" onclick="initBuild()">Next</button></div></div></div>
+<div id="memScreen" class="screen"><div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>Memory</h1></div><div class="content-card text-center"><div class="memory-grid" id="memoryGrid"></div><div class="flex justify-between mt-4"><p id="memoryMoves" class="font-extrabold">Moves: 0</p><button class="btn-action" onclick="initMem()">Restart</button></div></div></div>
+<div id="raceScreen" class="screen"><div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>Race</h1></div><div class="content-card text-center"><div class="font-extrabold">Points: <span id="racePts">0</span>/100</div><div class="race-track"><div class="car" id="raceCar">🏎️</div></div><p class="text-2xl font-extrabold my-3" id="raceQ"></p><div class="grid grid-cols-2 gap-3" id="raceOpts"></div></div></div>
+<div id="quickScreen" class="screen"><div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>Speed</h1></div><div class="content-card text-center"><p class="text-3xl font-extrabold my-4" id="qkQ"></p><div class="grid grid-cols-2 gap-3" id="qkOpts"></div><p class="mt-4 font-extrabold" id="qkScore">Score: 0</p></div></div>
+<div id="colorScreen" class="screen"><div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>Colour</h1></div><div class="content-card text-center"><p class="font-extrabold mb-2" id="clQ"></p><div class="flex justify-center gap-1 flex-wrap my-4" id="clParts"></div><button class="btn-action w-full" onclick="checkColor()">Check</button><button class="bg-gray-200 font-extrabold w-full py-2 rounded-lg mt-2" onclick="initColor()">Next</button></div></div>
+
+<div id="quizScreen" class="screen"><div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>Mega quiz</h1><div id="quizProgress" class="font-extrabold bg-white text-emerald-700 px-3 py-1 rounded-lg">1/15</div></div>
+  <div class="content-card min-h-[260px]"><div id="quizQuestionArea"><h3 id="questionText" class="font-extrabold text-xl mb-6"></h3><div id="optionsGrid" class="grid gap-3"></div></div>
+  <div id="quizResultArea" style="display:none" class="text-center py-4"><div class="text-7xl">🏆</div><h2 class="text-3xl font-extrabold text-emerald-600 my-3">Finished!</h2><p class="font-extrabold mb-4">Score: <span id="finalScore" class="text-4xl text-blue-600">0</span>/15</p><button class="btn-action w-full py-4" onclick="initQuiz()">Again</button></div></div>
+</div>
+<div id="matchScreen" class="screen"><div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>Match</h1></div>
+  <div class="content-card"><div class="grid grid-cols-2 gap-4">
+    <div class="flex flex-col gap-3" id="match-left">
+      <div class="match-item" data-id="a" onclick="selM('left',this)">1/2</div>
+      <div class="match-item" data-id="b" onclick="selM('left',this)">1/4</div>
+      <div class="match-item" data-id="c" onclick="selM('left',this)">3/4</div>
+      <div class="match-item" data-id="d" onclick="selM('left',this)">1/3</div>
+      <div class="match-item" data-id="e" onclick="selM('left',this)">1 1/2</div>
+    </div>
+    <div class="flex flex-col gap-3" id="match-right">
+      <div class="match-item" data-id="c" onclick="selM('right',this)">three-quarters</div>
+      <div class="match-item" data-id="a" onclick="selM('right',this)">half</div>
+      <div class="match-item" data-id="e" onclick="selM('right',this)">one and a half</div>
+      <div class="match-item" data-id="b" onclick="selM('right',this)">quarter</div>
+      <div class="match-item" data-id="d" onclick="selM('right',this)">one-third</div>
+    </div>
+  </div><button class="btn-action w-full mt-6" onclick="resetM()">Reset</button></div>
+</div>
+<div id="modelQPScreen" class="screen"><div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>Model paper</h1></div>
+  <div class="content-card text-sm"><h2 class="text-xl font-extrabold text-center">Model Paper — Part Number</h2>
+    <p>1. Half as a fraction? 2. 2/4 = ? 3. Everyday name of 3/4? 4. 3/6 = ? 5. 2/6 = ? 6. 1 + 1/2 = ? 7. 8 equal parts: half needs how many?</p>
+    <button class="btn-action w-full mt-4" onclick="document.getElementById('modelAnswers').classList.toggle('hidden')">Answers</button>
+    <div id="modelAnswers" class="hidden mt-3 p-3 bg-green-50 rounded-xl">1) 1/2 2) 1/2 3) three-quarters 4) 1/2 5) 1/3 6) 1 1/2 7) 4</div>
+  </div>
+</div>
+<div id="unitTestScreen" class="screen">
+  <div class="header no-print"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>Unit test</h1></div>
+  <div class="flex gap-3 mb-4 no-print px-4">
+    <button class="flex-1 bg-blue-100 text-blue-700 py-3 rounded-xl font-extrabold" onclick="window.print()">🖨️ Print</button>
+    <button class="flex-1 bg-red-100 text-red-700 py-3 rounded-xl font-extrabold" onclick="downloadPDF()">⬇️ PDF</button>
+  </div>
+  <div class="content-card text-sm mx-4" id="printableQP" style="padding:28px">
+    <div class="text-center mb-4 border-b-2 border-black pb-2"><h2 class="text-xl font-extrabold">Unit Assessment</h2><p>Class 5 | Unit 5: Part Number | 20 marks</p></div>
+    <p class="font-extrabold">1. Complete the half table for 2, 4, 6 parts (4)</p>
+    <p class="font-extrabold mt-3">2. Equivalents (4): 2/4, 3/6, 2/6, 4/6</p>
+    <p class="font-extrabold mt-3">3. Names (4): quarter, three-quarters, half, one and a half</p>
+    <p class="font-extrabold mt-3">4. Mixed numbers (4): 1+1/2, 2+1/4</p>
+    <p class="font-extrabold mt-3">5. 8 equal parts, 2 coloured. Write two fractions. (4)</p>
+  </div>
+</div>
+<div id="toast" class="toast"></div>
+</div>
+<script>
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+function showToast(m,d=2000,ok=true){const t=document.getElementById('toast');t.innerText=m;t.style.background=ok?'#10b981':'#ef4444';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),d);}
+function shuffle(a){return[...a].sort(()=>Math.random()-.5);}
+function pieCSS(p,f,col='#38bdf8'){const sl=360/p;const st=[];for(let i=0;i<p;i++)st.push((i<f?col:'#e2e8f0')+' '+(i*sl)+'deg '+((i+1)*sl)+'deg');return `conic-gradient(${st.join(',')})`;}
+const pies=[{p:2,f:1,a:'1/2'},{p:4,f:1,a:'1/4'},{p:4,f:2,a:'1/2'},{p:4,f:3,a:'3/4'},{p:3,f:1,a:'1/3'},{p:3,f:2,a:'2/3'},{p:6,f:3,a:'1/2'},{p:6,f:2,a:'1/3'},{p:8,f:4,a:'1/2'}];
+function initPie(){const it=pies[Math.floor(Math.random()*pies.length)];document.getElementById('pieVis').style.background=pieCSS(it.p,it.f);const opts=shuffle([it.a,...['1/2','1/3','1/4','2/3','3/4'].filter(x=>x!==it.a).slice(0,3)]);const box=document.getElementById('pieOpts');box.innerHTML='';opts.forEach(o=>{const b=document.createElement('button');b.className='quiz-opt py-3 text-xl';b.innerText=o;b.onclick=()=>{if(o===it.a){showToast('Correct!');setTimeout(initPie,700);}else showToast('Wrong',1400,false);};box.appendChild(b);});}
+let eqOk=true;
+function initEqual(){eqOk=Math.random()>.4;document.getElementById('eqVis').style.background=eqOk?'linear-gradient(90deg,#38bdf8 50%,#fecaca 50%)':'linear-gradient(90deg,#38bdf8 30%,#fecaca 30%)';}
+function checkEq(ans){if(ans===eqOk){showToast('Yes — fractions need equal parts');setTimeout(initEqual,800);}else showToast('Look at the sizes',1600,false);}
+const names=[{f:'1/2',a:'half',o:['half','quarter','three-quarters','third']},{f:'1/4',a:'quarter',o:['quarter','half','three-quarters','one and a half']},{f:'3/4',a:'three-quarters',o:['three-quarters','quarter','half','two-thirds']},{f:'1/3',a:'one-third',o:['one-third','quarter','half','three-quarters']},{f:'1 1/2',a:'one and a half',o:['one and a half','two and a quarter','three-quarters','half']}];
+function initName(){const it=names[Math.floor(Math.random()*names.length)];document.getElementById('nmFrac').innerText=it.f;const box=document.getElementById('nmOpts');box.innerHTML='';shuffle(it.o).forEach(o=>{const b=document.createElement('button');b.className='quiz-opt py-3';b.innerText=o;b.onclick=()=>{if(o===it.a){showToast('Correct!');setTimeout(initName,700);}else showToast('Wrong',1400,false);};box.appendChild(b);});}
+const bars=[{n:4,f:1,a:'1/4 m'},{n:4,f:2,a:'1/2 m'},{n:4,f:3,a:'3/4 m'},{n:3,f:1,a:'1/3 m'},{n:3,f:2,a:'2/3 m'},{n:6,f:3,a:'1/2 m'}];
+function initBar(){const it=bars[Math.floor(Math.random()*bars.length)];const el=document.getElementById('barVis');el.innerHTML='';for(let i=0;i<it.n;i++){const s=document.createElement('div');s.className='seg';s.style.background=i<it.f?'#34d399':'#f1f5f9';el.appendChild(s);}const opts=shuffle([it.a,'1 m','1/4 m','1/3 m','1/2 m','2/3 m','3/4 m'].filter((v,i,a)=>a.indexOf(v)===i).slice(0,4));if(!opts.includes(it.a))opts[0]=it.a;const box=document.getElementById('barOpts');box.innerHTML='';shuffle(opts).forEach(o=>{const b=document.createElement('button');b.className='quiz-opt py-3';b.innerText=o;b.onclick=()=>{if(o===it.a){showToast('Correct!');setTimeout(initBar,700);}else showToast('Wrong',1400,false);};box.appendChild(b);});}
+function initEquiv(){const eqs=[{q:'2/4 equals',a:'1/2',o:['1/2','1/3','3/4','1/4']},{q:'3/6 equals',a:'1/2',o:['1/2','1/3','2/3','1/6']},{q:'2/6 equals',a:'1/3',o:['1/3','1/2','2/3','1/4']},{q:'4/6 equals',a:'2/3',o:['2/3','1/3','1/2','3/4']}];const it=eqs[Math.floor(Math.random()*eqs.length)];document.getElementById('eqQ').innerText=it.q;const box=document.getElementById('eqOpts');box.innerHTML='';shuffle(it.o).forEach(o=>{const b=document.createElement('button');b.className='quiz-opt py-3 text-xl';b.innerText=o;b.onclick=()=>{if(o===it.a){showToast('Correct!');setTimeout(initEquiv,700);}else showToast('Wrong',1400,false);};box.appendChild(b);});}
+const halfs=[{q:'6 equal parts. How many for a half?',a:['3','3/6']},{q:'8 equal parts. How many for a half?',a:['4','4/8']},{q:'4 equal parts. Half is written',a:['2/4','1/2']}];
+let curH=null;
+function initHalf(){curH=halfs[Math.floor(Math.random()*halfs.length)];document.getElementById('hfQ').innerText=curH.q;document.getElementById('hfAns').value='';}
+function checkHalf(){const v=document.getElementById('hfAns').value.replace(/\s/g,'');if(curH.a.some(x=>x===v)){showToast('Yes!');setTimeout(initHalf,800);}else showToast('Half of the total parts',1800,false);}
+function initMixed(){const mixs=[{q:'1 L + 1/2 L =',a:'1 1/2',o:['1 1/2','1 1/4','1/2','2']},{q:'2 L + 1/4 L =',a:'2 1/4',o:['2 1/4','2 1/2','1 1/4','2']},{q:'One whole + one quarter =',a:'1 1/4',o:['1 1/4','1 1/2','3/4','2']}];const it=mixs[Math.floor(Math.random()*mixs.length)];document.getElementById('mxQ').innerText=it.q;const box=document.getElementById('mxOpts');box.innerHTML='';shuffle(it.o).forEach(o=>{const b=document.createElement('button');b.className='quiz-opt py-3';b.innerText=o;b.onclick=()=>{if(o===it.a){showToast('Correct!');setTimeout(initMixed,700);}else showToast('Wrong',1400,false);};box.appendChild(b);});}
+const bds=[{q:'4 equal parts, take 3',n:3,d:4},{q:'3 equal parts, take 1',n:1,d:3},{q:'6 equal parts, take 2',n:2,d:6},{q:'2 equal parts, take 1',n:1,d:2}];
+let curB=null;
+function initBuild(){curB=bds[Math.floor(Math.random()*bds.length)];document.getElementById('bdQ').innerText=curB.q;document.getElementById('bdN').value='';document.getElementById('bdD').value='';}
+function checkBuild(){if(+document.getElementById('bdN').value===curB.n && +document.getElementById('bdD').value===curB.d){showToast('Yes! '+curB.n+'/'+curB.d);setTimeout(initBuild,800);}else showToast('Taken / total',1800,false);}
+const pairs=[{id:1,val:'1/2'},{id:1,val:'2/4'},{id:2,val:'1/3'},{id:2,val:'2/6'},{id:3,val:'2/3'},{id:3,val:'4/6'},{id:4,val:'1/4'},{id:4,val:'quarter'},{id:5,val:'3/4'},{id:5,val:'three-quarters'},{id:6,val:'1 1/2'},{id:6,val:'one and a half'}];
+let flipped=[],matched=0,moves=0;
+function initMem(){const g=document.getElementById('memoryGrid');g.innerHTML='';flipped=[];matched=0;moves=0;document.getElementById('memoryMoves').innerText='Moves: 0';shuffle(pairs).forEach(it=>{const c=document.createElement('div');c.className='memory-card font-extrabold';c.dataset.id=it.id;c.innerHTML='<div>'+it.val+'</div>';c.onclick=()=>flip(c);g.appendChild(c);});}
+function flip(card){if(flipped.length<2&&!card.classList.contains('revealed')&&!card.classList.contains('matched')){card.classList.add('revealed');flipped.push(card);if(flipped.length===2){moves++;document.getElementById('memoryMoves').innerText='Moves: '+moves;setTimeout(()=>{const[a,b]=flipped;if(a.dataset.id===b.dataset.id){a.classList.replace('revealed','matched');b.classList.replace('revealed','matched');matched+=2;if(matched===pairs.length)showToast('Great!');}else{a.classList.remove('revealed');b.classList.remove('revealed');}flipped=[];},550);}}}
+let racePts=0;
+function initRace(){racePts=0;document.getElementById('racePts').innerText=0;document.getElementById('raceCar').style.left='0%';nextRace();}
+function nextRace(){const bank=[{q:'2/4 = ?',a:'1/2',o:['1/2','1/3','1/4']},{q:'Quarter = ?',a:'1/4',o:['1/4','1/2','3/4']}];const it=bank[Math.floor(Math.random()*bank.length)];document.getElementById('raceQ').innerText=it.q;const box=document.getElementById('raceOpts');box.innerHTML='';shuffle(it.o).forEach(o=>{const b=document.createElement('button');b.className='quiz-opt py-3';b.innerText=o;b.onclick=()=>{if(o===it.a){racePts=Math.min(100,racePts+20);}document.getElementById('racePts').innerText=racePts;document.getElementById('raceCar').style.left=racePts+'%';if(racePts>=100)showToast('Win!');else nextRace();};box.appendChild(b);});}
+let qk=0;
+function initQuick(){const bank=[{q:'Half',a:'1/2',o:['1/2','1/3','1/4']},{q:'3/6',a:'1/2',o:['1/2','1/3','1/6']}];const it=bank[Math.floor(Math.random()*bank.length)];document.getElementById('qkQ').innerText=it.q;const box=document.getElementById('qkOpts');box.innerHTML='';shuffle(it.o).forEach(o=>{const b=document.createElement('button');b.className='quiz-opt py-3 text-xl';b.innerText=o;b.onclick=()=>{if(o===it.a)qk++;document.getElementById('qkScore').innerText='Score: '+qk;initQuick();};box.appendChild(b);});}
+let clNeed=3,clTotal=6;
+function initColor(){const sets=[{t:6,n:3,q:'Colour half of 6 parts'},{t:8,n:4,q:'Colour half of 8 parts'},{t:4,n:1,q:'Colour a quarter of 4'},{t:4,n:3,q:'Colour three-quarters'}];const it=sets[Math.floor(Math.random()*sets.length)];clNeed=it.n;clTotal=it.t;document.getElementById('clQ').innerText=it.q;const box=document.getElementById('clParts');box.innerHTML='';for(let i=0;i<it.t;i++){const d=document.createElement('div');d.className='w-12 h-12 rounded bg-slate-200 border-2 cursor-pointer';d.onclick=()=>d.classList.toggle('bg-sky-400');box.appendChild(d);}}
+function checkColor(){const n=[...document.getElementById('clParts').children].filter(c=>c.classList.contains('bg-sky-400')).length;if(n===clNeed){showToast('Yes! '+clNeed+'/'+clTotal);setTimeout(initColor,800);}else showToast(n+' coloured; need '+clNeed,1800,false);}
+const quizData=[{q:'Half as a fraction',o:['1/3','1/2','1/4','2/3'],a:1},{q:'Parts must be',o:['Any size','Equal','Coloured','Long'],a:1},{q:'One of four equal parts',o:['1/2','1/3','1/4','3/4'],a:2},{q:'2/4 =',o:['1/3','1/2','1/4','3/4'],a:1},{q:'3/4 everyday name',o:['quarter','half','three-quarters','third'],a:2},{q:'1/3 means',o:['one of three','two of three','quarter','half'],a:0},{q:'3/6 =',o:['1/3','1/2','2/3','1/6'],a:1},{q:'2/6 =',o:['1/3','1/2','2/3','1/4'],a:0},{q:'4/6 =',o:['1/3','1/2','2/3','1/4'],a:2},{q:'Half of 8 parts',o:['2','3','4','8'],a:2},{q:'1 + 1/2 =',o:['1 1/2','1 1/4','1/2','2'],a:0},{q:'2 + 1/4 =',o:['2 1/4','2 1/2','1 1/4','1/4'],a:0},{q:'Quarter metre =',o:['1/2 m','1/4 m','3/4 m','1 m'],a:1},{q:'A fraction example',o:['12','1/2','100','crore'],a:1},{q:'Whole + quarter =',o:['1 1/4','1/2','3/4','2'],a:0}];
+let qi=0,qs=0;
+function initQuiz(){qi=0;qs=0;document.getElementById('quizResultArea').style.display='none';document.getElementById('quizQuestionArea').style.display='block';loadQ();}
+function loadQ(){document.getElementById('quizProgress').innerText=(qi+1)+'/15';const q=quizData[qi];document.getElementById('questionText').innerText=(qi+1)+'. '+q.q;const og=document.getElementById('optionsGrid');og.innerHTML='';q.o.forEach((o,i)=>{const b=document.createElement('button');b.className='quiz-opt py-3';b.innerText=o;b.onclick=()=>chkQ(i,b);og.appendChild(b);});}
+function chkQ(i,btn){const c=quizData[qi].a;document.querySelectorAll('#optionsGrid .quiz-opt').forEach(b=>b.disabled=true);if(i===c){btn.classList.add('bg-green-100','border-green-500');qs++;}else{btn.classList.add('bg-red-100','border-red-500');document.querySelectorAll('#optionsGrid .quiz-opt')[c].classList.add('bg-green-100','border-green-500');}setTimeout(()=>{qi++;if(qi<quizData.length)loadQ();else{document.getElementById('quizQuestionArea').style.display='none';document.getElementById('quizResultArea').style.display='block';document.getElementById('finalScore').innerText=qs;}},900);}
+let mL=null,mR=null;
+function selM(side,el){if(el.classList.contains('matched'))return;document.querySelectorAll('#match-'+side+' .match-item:not(.matched)').forEach(i=>i.classList.remove('selected'));el.classList.add('selected');if(side==='left')mL=el;else mR=el;if(mL&&mR){if(mL.dataset.id===mR.dataset.id){mL.className=mR.className='match-item matched';showToast('Yes!');}else{mL.classList.remove('selected');mR.classList.remove('selected');showToast('No',800,false);}mL=mR=null;}}
+function resetM(){document.querySelectorAll('#matchScreen .match-item').forEach(e=>e.className='match-item');mL=mR=null;}
+function downloadPDF(){html2pdf().set({margin:12,filename:'Std5_Maths_Unit5_EN_Test.pdf',html2canvas:{scale:2},jsPDF:{unit:'mm',format:'a4'}}).from(document.getElementById('printableQP')).save();}
+initPie();initEqual();initName();initBar();initHalf();initBuild();initColor();
+</script>
+</body>
+</html>
